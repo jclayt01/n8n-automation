@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  baseline-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose
+        run: |
+          if [ -f docker-compose.yml ]; then docker compose config >/dev/null; fi
+
+      - name: Placeholder test
+        run: echo "Add workflow tests as automation assets mature."
